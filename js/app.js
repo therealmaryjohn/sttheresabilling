@@ -19,6 +19,25 @@
 
   // ================= DATA =================
   let db = null;
+  const SEAL_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220">
+    <defs>
+      <path id="topArc" d="M 38,110 A 72,72 0 1,1 182,110" fill="none"/>
+      <path id="botArc" d="M 27,110 A 83,83 0 1,0 193,110" fill="none"/>
+    </defs>
+    <circle cx="110" cy="110" r="102" fill="none" stroke="#1b3fa0" stroke-width="2.5"/>
+    <circle cx="110" cy="110" r="96" fill="none" stroke="#1b3fa0" stroke-width="1.3"/>
+    <circle cx="110" cy="110" r="56" fill="none" stroke="#1b3fa0" stroke-width="1.8"/>
+    <text fill="#1b3fa0" font-family="Arial, Helvetica, sans-serif" font-size="18.5" font-weight="700" letter-spacing="1.4">
+      <textPath href="#topArc" startOffset="50%" text-anchor="middle">ST. THERESA</textPath>
+    </text>
+    <polygon points="0,-6.5 1.6,-2.1 6.2,-2.0 2.5,0.8 3.8,5.3 0,2.6 -3.8,5.3 -2.5,0.8 -6.2,-2.0 -1.6,-2.1" transform="translate(34,108)" fill="#1b3fa0"/>
+    <polygon points="0,-6.5 1.6,-2.1 6.2,-2.0 2.5,0.8 3.8,5.3 0,2.6 -3.8,5.3 -2.5,0.8 -6.2,-2.0 -1.6,-2.1" transform="translate(186,108)" fill="#1b3fa0"/>
+    <text fill="#1b3fa0" font-family="Arial, Helvetica, sans-serif" font-size="13.8" font-weight="700" letter-spacing="0.7">
+      <textPath href="#botArc" startOffset="50%" text-anchor="middle">KODAKARA P.O., VALLAPADY</textPath>
+    </text>
+    <text x="110" y="115" fill="#1b3fa0" font-family="Arial Narrow, Arial, sans-serif" font-size="14.5" font-weight="700" letter-spacing="0.5" text-anchor="middle">PIN - 680684.</text>
+  </svg>`;
+  const SEAL_URI = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(SEAL_SVG);
 
   function freshData() {
     const s = window.SEED_DATA;
@@ -541,7 +560,9 @@
         <td class="sign-box">
           <div class="cert">Certified that the particulars given above are true and correct.</div>
           <div class="for">For <b>${esc(b.name)}</b></div>
-          <div class="space"></div>
+          <div class="space">
+            <img class="seal-img" src="${SEAL_URI}" alt="">
+          </div>
           <div class="who">Authorised Signatory</div>
         </td>
       </tr></table>
