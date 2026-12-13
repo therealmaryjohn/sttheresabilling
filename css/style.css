@@ -165,7 +165,21 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--brand-2); b
 .inv td.sign-box { text-align: center; vertical-align: middle; width: 45%; }
 .inv .sign-box .cert { font-size: 12px; }
 .inv .sign-box .for { margin-top: 10px; }
-.inv .sign-box .space { height: 58px; }
+.inv .sign-box .space {
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.inv .sign-box .seal-img {
+  width: 82px;
+  height: 82px;
+  object-fit: contain;
+  transform: rotate(-6deg);
+  opacity: 0.92;
+  pointer-events: none;
+}
 .inv .sign-box .who { font-weight: 600; }
 
 .inv .stamp { position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%) rotate(-25deg); font-size: 90px; color: rgba(179,38,30,.18); font-weight: 800; letter-spacing: 6px; pointer-events: none; z-index: 2; }
